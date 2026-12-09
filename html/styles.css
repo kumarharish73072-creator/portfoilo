@@ -727,8 +727,8 @@ a {
   align-items: center;
   justify-content: flex-end;
   flex-shrink: 0;
-  opacity: .42;
-  transform: translate3d(-4px, 0, 0) scale(.95);
+  opacity: .85;
+  transform: translate3d(0, 0, 0) scale(.98);
   pointer-events: none;
   transition: opacity .35s var(--ease-expo), transform .4s var(--ease-expo);
 }
@@ -761,7 +761,9 @@ a {
 
 .exp-logo-panel {
   grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-row: 2;
+  align-self: center;
+  position: static;
 }
 
 .exp-logo-stage {
@@ -1377,6 +1379,12 @@ a {
 }
 
 @media (max-width: 560px) {
+  .nav { flex-wrap: wrap; gap: 10px 16px; }
+  .nav-links { gap: 14px; font-size: 11px; }
+  .hero { min-height: 620px; }
+  .hero-side { top: 215px; width: 110px; }
+  .exp-logo-stage { min-height: 96px; padding: 16px; }
+  .modal-card { padding: 18px; }
   .contact { grid-template-columns: 1fr; gap: 26px; }
   .resume-btn { width: 100%; justify-content: center; }
 }
