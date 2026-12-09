@@ -111,15 +111,46 @@
       <div class="section-head reveal">
         <h2>Experience &amp; process</h2><div class="rule"></div>
       </div>
-      <div class="stack-body reveal" id="experience-body">
-        <div class="stack-group">
+      <div class="stack-body exp-layout reveal" id="experience-body">
+        <div class="stack-group exp-intern">
           <div class="redlabel">Generative AI Media Engineer Intern</div>
           <p class="edu"><b>Daloft Aerospace Limited</b><small>Nov 2026 – Present</small><span class="type-target">Building software tools for AI image, video, and audio workflows; testing models and media pipelines, preparing datasets, and evaluating output quality.</span></p>
         </div>
-        <div class="stack-group">
+        <div class="stack-group exp-certs">
           <div class="redlabel">Certifications</div>
-          <p class="edu"><span class="type-target">HubSpot Digital Marketing · Google AI-Powered Performance Ads · Infosys Springboard Microcontrollers &amp; Coding · Red Hat System Administration · UiPath Automation Developer Associate</span></p>
+          <div class="cert-list" role="group" aria-label="Certifications">
+            <button type="button" class="cert-item is-active" data-cert="hubspot" aria-pressed="true">
+              <span class="cert-name type-target">HubSpot Digital Marketing</span>
+              <span class="cert-logo-box"><img src="logos/hubspot.svg" alt="HubSpot logo" loading="lazy"></span>
+            </button>
+            <button type="button" class="cert-item" data-cert="google" aria-pressed="false">
+              <span class="cert-name type-target">Google AI-Powered Performance Ads</span>
+              <span class="cert-logo-box"><img src="logos/google.svg" alt="Google logo" loading="lazy"></span>
+            </button>
+            <button type="button" class="cert-item" data-cert="infosys" aria-pressed="false">
+              <span class="cert-name type-target">Infosys Springboard Microcontrollers &amp; Coding</span>
+              <span class="cert-logo-box"><img src="logos/infosys-springboard.png" alt="Infosys Springboard logo" loading="lazy"></span>
+            </button>
+            <button type="button" class="cert-item" data-cert="redhat" aria-pressed="false">
+              <span class="cert-name type-target">Red Hat System Administration</span>
+              <span class="cert-logo-box"><img src="logos/redhat.svg" alt="Red Hat logo" loading="lazy"></span>
+            </button>
+            <button type="button" class="cert-item" data-cert="uipath" aria-pressed="false">
+              <span class="cert-name type-target">UiPath Automation Developer Associate</span>
+              <span class="cert-logo-box"><img src="logos/uipath.svg" alt="UiPath logo" loading="lazy"></span>
+            </button>
+          </div>
         </div>
+        <aside class="skill-panel exp-logo-panel" aria-live="polite" aria-label="Certification issuer logo">
+          <div class="skill-panel-inner" id="cert-panel-inner">
+            <div class="skill-panel-kicker" id="cert-kicker">Issued by · HubSpot Academy</div>
+            <div class="exp-logo-stage">
+              <img id="cert-preview-img" src="logos/hubspot.svg" alt="HubSpot logo">
+            </div>
+            <h3 class="exp-logo-title" id="cert-title">HubSpot Digital Marketing</h3>
+            <div class="skill-panel-hint">Hover, focus, or tap a certification to preview its issuer</div>
+          </div>
+        </aside>
       </div>
     </section>
 

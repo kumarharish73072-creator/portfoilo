@@ -676,6 +676,122 @@ a {
   opacity: 0;
 }
 
+.cert-list {
+  display: grid;
+}
+
+.cert-item {
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.5;
+  color: #ded8d6;
+  cursor: pointer;
+  transition: border-color .35s ease, color .3s ease;
+}
+
+.cert-item:hover,
+.cert-item:focus-visible,
+.cert-item.is-active {
+  border-bottom-color: var(--red);
+  color: var(--white);
+  outline: none;
+}
+
+.cert-name {
+  flex: 1;
+  min-width: 0;
+  transition: transform .4s var(--ease-expo);
+}
+
+.cert-item:hover .cert-name,
+.cert-item:focus-visible .cert-name,
+.cert-item.is-active .cert-name {
+  transform: translateX(4px);
+}
+
+.cert-logo-box {
+  height: 30px;
+  min-width: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  opacity: .85;
+  transform: translate3d(0, 0, 0) scale(.98);
+  pointer-events: none;
+  transition: opacity .35s var(--ease-expo), transform .4s var(--ease-expo);
+}
+
+.cert-logo-box img {
+  max-height: 28px;
+  max-width: 72px;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.cert-item:hover .cert-logo-box,
+.cert-item:focus-visible .cert-logo-box,
+.cert-item.is-active .cert-logo-box {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.exp-layout {
+  max-width: none;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, .95fr);
+  gap: 28px clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.exp-intern { grid-column: 1; grid-row: 1; }
+.exp-certs { grid-column: 1; grid-row: 2; }
+
+.exp-logo-panel {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  position: static;
+}
+
+.exp-logo-stage {
+  min-height: 120px;
+  border: 1px solid var(--line);
+  background: #090909;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.exp-logo-stage img {
+  max-height: 60px;
+  max-width: 190px;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.exp-logo-title {
+  margin: 0;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.25;
+  color: var(--white);
+}
+
 .tags {
   display: flex;
   gap: 10px;
@@ -1254,19 +1370,30 @@ a {
   .section-head h2 { font-size: 16px; }
   .tags { gap: 8px; }
   .tag { padding: 9px 12px; }
+  .cert-item { gap: 12px; padding: 11px 0; }
+  .cert-logo-box { min-width: 58px; }
+  .cert-logo-box img { max-height: 24px; max-width: 60px; }
   .modal-hero, .modal-grid { grid-template-columns: 1fr; }
   .modal-foot { justify-content: center; }
   .modal-close { min-height: 40px; }
 }
 
 @media (max-width: 560px) {
+  .nav { flex-wrap: wrap; gap: 10px 16px; }
+  .nav-links { gap: 14px; font-size: 11px; }
+  .hero { min-height: 620px; }
+  .hero-side { top: 215px; width: 110px; }
+  .exp-logo-stage { min-height: 96px; padding: 16px; }
+  .modal-card { padding: 18px; }
   .contact { grid-template-columns: 1fr; gap: 26px; }
   .resume-btn { width: 100%; justify-content: center; }
 }
 
 @media (max-width: 860px) {
-  .skills-layout { grid-template-columns: 1fr; gap: 22px; }
-  .skills-tech, .skills-creative, .skills-edu, .skill-panel { grid-column: auto; grid-row: auto; position: static; }
+  .skills-layout,
+  .exp-layout { grid-template-columns: 1fr; gap: 22px; }
+  .skills-tech, .skills-creative, .skills-edu, .skill-panel,
+  .exp-intern, .exp-certs, .exp-logo-panel { grid-column: auto; grid-row: auto; position: static; }
 }
 
 @media (prefers-reduced-motion: reduce) {

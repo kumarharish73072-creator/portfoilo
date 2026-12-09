@@ -210,11 +210,11 @@
       experienceTyped = true;
       await new Promise(r => setTimeout(r, 240));
       for (let i = 0; i < expTargets.length; i++) {
-        const speed = i === 0 ? 82 : 105;
+        const speed = i === 0 ? 88 : 165;
         const caret = await typeTarget(expTargets[i], speed);
         if (i < expTargets.length - 1) {
           caret.remove();
-          await new Promise(r => setTimeout(r, 160));
+          await new Promise(r => setTimeout(r, i === 0 ? 140 : 45));
         } else {
           caret.classList.add('is-done');
           setTimeout(() => {
@@ -501,6 +501,92 @@
       });
     });
   }
+
+  // Certification right-side logo showcase & tap/hover/focus support
+  const CERT_DETAILS = {
+    hubspot: {
+      kicker: 'Issued by · HubSpot Academy',
+      title: 'HubSpot Digital Marketing',
+      logo: 'logos/hubspot.svg',
+      alt: 'HubSpot logo'
+    },
+    google: {
+      kicker: 'Issued by · Google Ads Skillshop',
+      title: 'Google AI-Powered Performance Ads',
+      logo: 'logos/google.svg',
+      alt: 'Google logo'
+    },
+    infosys: {
+      kicker: 'Issued by · Infosys Springboard',
+      title: 'Infosys Springboard Microcontrollers & Coding',
+      logo: 'logos/infosys-springboard.png',
+      alt: 'Infosys Springboard logo'
+    },
+    redhat: {
+      kicker: 'Issued by · Red Hat',
+      title: 'Red Hat System Administration',
+      logo: 'logos/redhat.svg',
+      alt: 'Red Hat logo'
+    },
+    uipath: {
+      kicker: 'Issued by · UiPath Academy',
+      title: 'UiPath Automation Developer Associate',
+      logo: 'logos/uipath.svg',
+      alt: 'UiPath logo'
+    }
+  };
+
+  const certItems = Array.from(document.querySelectorAll('.cert-item[data-cert]'));
+  const certPanelInner = document.getElementById('cert-panel-inner');
+  const certKicker = document.getElementById('cert-kicker');
+  const certPreviewImg = document.getElementById('cert-preview-img');
+  const certTitle = document.getElementById('cert-title');
+
+  let activeCertKey = 'hubspot';
+  let certSwapTimer = null;
+
+  const showCertDetail = key => {
+    const detail = CERT_DETAILS[key];
+    if (!detail || !certPanelInner) return;
+
+    certItems.forEach(btn => {
+      const match = btn.dataset.cert === key;
+      btn.classList.toggle('is-active', match);
+      btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+    });
+
+    if (key === activeCertKey) return;
+    activeCertKey = key;
+
+    if (reduced) {
+      certKicker.textContent = detail.kicker;
+      certPreviewImg.src = detail.logo;
+      certPreviewImg.alt = detail.alt;
+      certTitle.textContent = detail.title;
+      return;
+    }
+
+    if (certSwapTimer) clearTimeout(certSwapTimer);
+    certPanelInner.classList.add('is-swapping');
+    certSwapTimer = setTimeout(() => {
+      certKicker.textContent = detail.kicker;
+      certPreviewImg.src = detail.logo;
+      certPreviewImg.alt = detail.alt;
+      certTitle.textContent = detail.title;
+      requestAnimationFrame(() => {
+        certPanelInner.classList.remove('is-swapping');
+      });
+    }, 130);
+  };
+
+  certItems.forEach(item => {
+    const key = item.dataset.cert;
+    item.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'touch') showCertDetail(key);
+    });
+    item.addEventListener('focus', () => showCertDetail(key));
+    item.addEventListener('click', () => showCertDetail(key));
+  });
 
   // Smooth back-to-top anchor
   const backTop = document.querySelector('.back-top');
